@@ -26,6 +26,12 @@ from storage.chroma_store import (
     upsert_chunks
 )
 
+from storage.chunk_store import (
+    save_chunks,
+    chunks_exist
+)
+
+from models.index_result import IndexResult
 
 def index_repository(
     repo_url: str
@@ -34,6 +40,20 @@ def index_repository(
     repo_name = repo_slug(
         repo_url
     )
+
+    if chunks_exist(repo_name):
+
+        print(
+            f"{repo_name} is already indexed."
+        )
+
+        return IndexResult(
+            repo_name=repo_name,
+            files=0,
+            chunks=0,
+            already_indexed=True
+        )
+
 
     repo_path = str(
         Path("data/repos")
@@ -106,6 +126,11 @@ def index_repository(
         collection,
         all_chunks,
         embeddings
+    )
+
+    save_chunks(
+        repo_name,
+        all_chunks
     )
 
     print(

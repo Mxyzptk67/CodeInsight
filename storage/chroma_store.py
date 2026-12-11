@@ -2,7 +2,8 @@ import chromadb
 
 from shared.config import (
     CHROMA_DB_PATH,
-    COLLECTION_NAME_PREFIX
+    COLLECTION_NAME_PREFIX,
+    VECTOR_TOP_K
 )
 
 
@@ -87,7 +88,7 @@ def upsert_chunks(
 def search_chunks(
     collection,
     query_embedding,
-    top_k=5
+    top_k=VECTOR_TOP_K
 ):
 
     results = collection.query(

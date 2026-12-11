@@ -1,7 +1,8 @@
 from sentence_transformers import SentenceTransformer
 
 from shared.config import (
-    EMBEDDING_MODEL_NAME
+    EMBEDDING_MODEL_NAME,
+    QUERY_INSTRUCTION
 )
 
 _model = None
@@ -37,7 +38,7 @@ def encode_query(text):
     model = get_model()
 
     embedding = model.encode(
-        text,
+        QUERY_INSTRUCTION + text,
         normalize_embeddings=True
     )
 
