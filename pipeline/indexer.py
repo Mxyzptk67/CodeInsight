@@ -137,8 +137,9 @@ def index_repository(
         f"Stored {len(all_chunks)} chunks"
     )
 
-    return {
-        "repo_name": repo_name,
-        "files": len(files),
-        "chunks": len(all_chunks)
-    }
+    return IndexResult(
+        repo_name=repo_name,
+        files=len(files),
+        chunks=len(all_chunks),
+        already_indexed=False
+    )
